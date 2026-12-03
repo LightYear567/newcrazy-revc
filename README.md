@@ -42,7 +42,7 @@ GTA Vice City 反编译工程 [reVC](https://github.com/GTAmodding/reVC) 的**�
 
 → [docs/05-destruction/](docs/05-destruction/README.md)
 
-### 2. 武器：8 种新类型（总数 25 → 45）
+### 2. 武器：8 种新类型（枚举总数 37 → 45）
 
 | 武器 | 做什么 |
 |------|--------|
@@ -104,7 +104,7 @@ GTA Vice City 反编译工程 [reVC](https://github.com/GTAmodding/reVC) 的**�
 | 指标 | 数值 |
 |------|------|
 | 核弹全图破碎 | `fell=63/64`、`far_pieces=54690`、波前 `spread=4289 ms` |
-| 核爆复原 | 10 s 后 `damaged=63 hidden=5485` 全部还原，探针 `tris=734 alpha=255` |
+| 核爆复原 | 10 s 后 `damaged=63 hidden=5485–5487` 全部还原，探针 `tris=734 alpha=255` |
 | 破坏系统单帧成本 | 池满 20000 块 + 5636 个待处理作业时 **4.7–6.1 ms** |
 | 高塔沉没 | 2600 块、堆高 22.8 m、落地场 109×108 m（占地 90×89 m） |
 | 卡通角色 | 22,819 三角形 / 32 draw / 1600×900 @ 75 fps |
