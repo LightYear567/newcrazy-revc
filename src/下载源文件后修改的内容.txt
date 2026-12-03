@@ -1,0 +1,8 @@
+生成rw-master, 产生lib文件夹
+生成remake-vs-2019 产生build    build/obj中debug全是中间件，无用
+
+lib #参考vs 项目属性第一行导出目录设置的位置，把rw-master打包的lib文件夹放在此处
+rw.h和src文件夹复制到reVC的src文件夹内
+在解决方案管理器中rwlib项目右键->添加现有项，rw.h，之后外部依赖项，包含/src中的.cpp会自动导入
+rw文件有大量未实现的函数，如rw...cpp中未实现的基础绘制函数
+修改 属性 C/C++ -> Code Generation（代码生成）->MDd：动态链接调试库
