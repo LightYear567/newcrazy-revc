@@ -230,6 +230,7 @@ python build/run_watertest.py
 | 纸片人脚底滑动 / 根位移发散 | 待 playtest |
 | 一辆车爆炸按 9 m 半径切建筑立面，偏重 | 可选调优 |
 | 破坏不存档 | 设计如此，本次关卡内有效 |
+| 偶发崩溃，栈落在 librw 的 D3D9 资源路径：船水花 `lockVertices`、splash 贴图 `rasterNumLevels`、EnvMap `setDepthSurface` | **已定位到层，未修**：三处都是"D3D 资源指针失效"（全屏独占 + 设备丢失），与破坏系统无关；崩溃时根目录写 `reVC-crash.txt`，带完整调用栈 |
 
 ---
 
