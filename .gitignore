@@ -429,9 +429,13 @@ src/extras/GitSHA1.cpp
 *.rej
 *.tmp
 
+# ---- README screenshots are the one exception to the capture ban ----
+!docs/img/showcase/*.jpg
+
 # ---- local diagnostics and tool binaries ----
 *.dmp
 *.log*
+/reVC-crash.txt
 *.promote-prev
 ._*
 /premake5

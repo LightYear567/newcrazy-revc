@@ -12,6 +12,7 @@ GTA Vice City 反编译工程 [reVC](https://github.com/GTAmodding/reVC) 的**�
 
 ## 目录
 
+- [截图](#截图)
 - [这个分支改了什么](#这个分支改了什么)
 - [几组关键数字](#几组关键数字)
 - [仓库包含 / 不包含](#仓库包含--不包含)
@@ -20,6 +21,45 @@ GTA Vice City 反编译工程 [reVC](https://github.com/GTAmodding/reVC) 的**�
 - [已知问题](#已知问题)
 - [致谢与许可](#致谢与许可)
 - [附录：原始 reVC README（原文）](#附录原始-revc-readme原文)
+
+---
+
+## 截图
+
+> 实机运行截图；带播放器 UI 的几张取自录制视频，画面内容未经修饰。
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/showcase/01-toon-character.jpg" alt="卡通角色与沙滩人群"><br>
+<sub><b>卡通角色 + 沙滩人群</b><br>硬色阶、焊接法线描边、脸部 SDF 明暗交界；左侧是 <code>M → Toon Char</code> 的实时调参菜单</sub></td>
+<td width="50%"><img src="docs/img/showcase/04-beach-crowd-drone.jpg" alt="万人沙滩与无人机倒计时"><br>
+<sub><b>万人沙滩 + 无人机倒计时</b><br>400 高模 + 纸片人 + 模拟记录三层结构；屏幕下方是 GDI 绘制的来袭倒计时</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/img/showcase/03-nuke-debris-launch.jpg" alt="核弹把碎块与人群掀飞"><br>
+<sub><b>核弹掀飞万人</b><br>冲击波把碎块与人群整体抛起；这是 10,000 NPC 压力测试记录</sub></td>
+<td width="50%"><img src="docs/img/showcase/09-airdrop-shockwave.jpg" alt="空投核弹冲击波环"><br>
+<sub><b>空投核弹</b><br>15 架运输机各投 1 枚，1.5 s 内连开；画面里是叠加的冲击波环</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/img/showcase/10-airdrop-aftermath.jpg" alt="空投核弹后的城市"><br>
+<sub><b>空投之后</b><br>整片城区被推平，烟柱升到高空；10 s 后地图会自行复原</sub></td>
+<td width="50%"><img src="docs/img/showcase/06-apache-attack.jpg" alt="AI 阿帕奇"><br>
+<sub><b>六星 AI 阿帕奇</b><br>右下角是投弹 HUD：火箭 / 燃烧瓶 / 催泪弹 / 手雷，4/4 弹药</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/img/showcase/05-night-sky-city.jpg" alt="动态天空与夜景"><br>
+<sub><b>动态天空 + 城市夜景</b><br>全屏穹顶 pass：分层云、闪电、月相与昼夜颜色曲线</sub></td>
+<td width="50%"><img src="docs/img/showcase/07-map-lights-aerial.jpg" alt="全图路灯层"><br>
+<sub><b>全图路灯层（高空）</b><br>4,004 个 2dfx 光点实例化，1–3 个 draw，1000 m 可见</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/img/showcase/08-map-lights-downtown.jpg" alt="市中心夜景"><br>
+<sub><b>市中心夜景</b><br>七套分区色温：桥 / 海滩 / 东城 / 市中心 / 贫民窟 / 富人区 / 工业</sub></td>
+<td width="50%"><img src="docs/img/showcase/02-camera-aim.jpg" alt="相机武器瞄准"><br>
+<sub><b>「致命照相机」瞄准与命中</b><br>相机武器的瞄准镜与命中特效（录制视频截图）</sub></td>
+</tr>
+</table>
 
 ---
 
