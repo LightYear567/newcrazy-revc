@@ -394,7 +394,11 @@ src/extras/GitSHA1.cpp
 /lib/
 
 # ---- build tree: keep the scripts, drop everything they produce ----
+# The blanket `build/` rule above excludes the directory itself, and git cannot
+# re-include a file whose parent directory is excluded -- so the directory has
+# to be un-ignored first, then its contents filtered.
 /bin/
+!/build/
 /build/*
 !/build/*.py
 !/build/*.cmd

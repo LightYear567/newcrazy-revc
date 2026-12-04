@@ -34,7 +34,9 @@ GTAVC/
 │  ├─ modelinfo/            CBaseModelInfo/CSimpleModelInfo（几何共享的关键）
 │  ├─ rw*.h, rw/ fakerw/    自带的 RenderWare 兼容层
 │  └─ 下载源文件后修改的内容.txt   ← 首次搭工程的原始笔记（librw / lib / MDd）
-├─ build/                   构建与测试脚本（*.py / *.cmd）+ 产物目录（不入库）
+├─ build/                   构建、测试、分析脚本（*.py / *.cmd / *.sh 共 76 个，入库）
+│                           编译中间件与产物（nuclear-build/ 等）不入库
+├─ tools/                   仓库级小工具（loc_stats.py 代码统计）
 ├─ docs/                    本套文档（见 docs/README.md）
 ├─ lib/                     预编译库输出位（librw 打包结果）
 ├─ vendor/                  librw / ogg / opus 等子模块（不入库，见 §2）

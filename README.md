@@ -159,18 +159,19 @@ GTA Vice City 反编译工程 [reVC](https://github.com/GTAmodding/reVC) 的**�
 ![有效代码](https://img.shields.io/badge/%E6%9C%89%E6%95%88%E4%BB%A3%E7%A0%81-345%2C766_%E8%A1%8C-00599C?logo=cplusplus&logoColor=white&style=flat-square)
 ![源码文件](https://img.shields.io/badge/%E6%BA%90%E7%A0%81%E6%96%87%E4%BB%B6-794_%E4%B8%AA-6b7280?style=flat-square)
 ![自研核心](https://img.shields.io/badge/%E8%87%AA%E7%A0%94%E6%A0%B8%E5%BF%83-29%2C795_%E8%A1%8C-7c3aed?style=flat-square)
-![文档](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-28_%E7%AF%87_%7C_11%2C786_%E8%A1%8C-2f6feb?style=flat-square)
+![文档](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-28_%E7%AF%87-2f6feb?style=flat-square)
 
 > 2026-12 快照。口径：只算 **git 跟踪的文本文件**，二进制、游戏资产、`docs/img` 截图不计。
 > 复现：`python tools/loc_stats.py`（加 `--brief` 只打汇总）。
 
 | 口径 | 文件 | 行数 |
 |------|------|------|
-| 文本（源码 + 文档 + 脚本） | 854 | 431,206 |
+| 文本（源码 + 文档 + 脚本） | 930 | 438,282 |
 | 源码（C/C++/着色器） | 794 | 416,303 |
 | ├ 空行 / 注释 / **有效代码** | — | 43,911 / 27,313 / **345,766** |
 | └ **净参与 MSVC 构建** | 639 | **347,929** |
-| 文档（markdown） | 28 | 11,786 |
+| 文档（markdown） | 28 | 11,830 |
+| 脚本（`build/` + `tools/`，py/cmd/bat/sh） | 91 | 7,436 |
 
 两个数差 68,374 行是**故意**的：`src/src/`（include 根副本，53,010 行）和根目录 40 个 RW 源
 （CMake 的 `GLOB_RECURSE` 要，15,364 行）必须在磁盘上，但不进 MSVC 构建，所以在"净"口径里扣掉。
@@ -200,7 +201,7 @@ GTA Vice City 反编译工程 [reVC](https://github.com/GTAmodding/reVC) 的**�
 |------|--------|
 | `src/` 全部源码（含本分支新增模块） | `models/` `Audio/` `anim/` `txd/` `movies/` `data/` 等游戏资产 |
 | `docs/` 全部文档与截图 | `build/` 编译中间件与产物（6.9 GB） |
-| `build/*.py` 构建与自动测试脚本 | `vendor/` 子模块内容（需自行 `git submodule update --init`） |
+| `build/*.py` `*.cmd` `*.sh` 构建、自动测试与分析脚本（76 个，产物不入库） | `vendor/` 子模块内容（需自行 `git submodule update --init`） |
 | `premake5.lua` / `*.vcxproj` / `CMakeLists.txt` | `lib/` 预编译库、`bin/` 输出 |
 | `CODING_STYLE.md`、`.clang-format` | `userfiles/` 存档、`_backup/` `_diag/` 调试残留 |
 
