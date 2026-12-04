@@ -15,6 +15,7 @@ GTA Vice City 反编译工程 [reVC](https://github.com/GTAmodding/reVC) 的**�
 - [截图](#截图)
 - [这个分支改了什么](#这个分支改了什么)
 - [几组关键数字](#几组关键数字)
+- [代码规模](#代码规模)
 - [仓库包含 / 不包含](#仓库包含--不包含)
 - [快速开始](#快速开始)
 - [文档](#文档)
@@ -150,6 +151,46 @@ GTA Vice City 反编译工程 [reVC](https://github.com/GTAmodding/reVC) 的**�
 | 卡通角色 | 22,819 三角形 / 32 draw / 1600×900 @ 75 fps |
 | 远景灯光 | 4,004 光点 / 1–3 draw / `rdr≈0.03 ms` |
 | 客机解体 | 160–280 片 / 15 s 寿命 / 碎片池 384 |
+
+---
+
+## 代码规模
+
+![有效代码](https://img.shields.io/badge/%E6%9C%89%E6%95%88%E4%BB%A3%E7%A0%81-345%2C766_%E8%A1%8C-00599C?logo=cplusplus&logoColor=white&style=flat-square)
+![源码文件](https://img.shields.io/badge/%E6%BA%90%E7%A0%81%E6%96%87%E4%BB%B6-794_%E4%B8%AA-6b7280?style=flat-square)
+![自研核心](https://img.shields.io/badge/%E8%87%AA%E7%A0%94%E6%A0%B8%E5%BF%83-29%2C795_%E8%A1%8C-7c3aed?style=flat-square)
+![文档](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-28_%E7%AF%87_%7C_11%2C786_%E8%A1%8C-2f6feb?style=flat-square)
+
+> 2026-12 快照。口径：只算 **git 跟踪的文本文件**，二进制、游戏资产、`docs/img` 截图不计。
+> 复现：`python tools/loc_stats.py`（加 `--brief` 只打汇总）。
+
+| 口径 | 文件 | 行数 |
+|------|------|------|
+| 文本（源码 + 文档 + 脚本） | 854 | 431,206 |
+| 源码（C/C++/着色器） | 794 | 416,303 |
+| ├ 空行 / 注释 / **有效代码** | — | 43,911 / 27,313 / **345,766** |
+| └ **净参与 MSVC 构建** | 639 | **347,929** |
+| 文档（markdown） | 28 | 11,786 |
+
+两个数差 68,374 行是**故意**的：`src/src/`（include 根副本，53,010 行）和根目录 40 个 RW 源
+（CMake 的 `GLOB_RECURSE` 要，15,364 行）必须在磁盘上，但不进 MSVC 构建，所以在"净"口径里扣掉。
+
+按子系统：
+
+| 分组 | 文件 | 行数 |
+|------|------|------|
+| 玩法主体 `core/ control/ peds/ vehicles/ weapons/ audio/ …` | 439 | 251,068 |
+| 渲染与演出 `render/ extras/` | 114 | 53,659 |
+| 图形后端 `d3d/ gl/ ps2/ lodepng/` | 76 | 37,671 |
+| `src/src/` include 根副本 | 115 | 53,010 |
+| 根目录 RW 源（CMake 用） | 40 | 15,364 |
+| `vendor/` | 10 | 5,531 |
+
+**本分支自研**：核心 9 个文件 29,795 行 —— `Destruction3D.cpp` 6,856、`BeachNightlife.cpp` 4,492、
+`WaterLevel.cpp` 3,533、`Traffic3D.cpp` 3,239、`Particle.cpp` 2,663、`Shadows.cpp` 2,512、
+`ToonChar3D.cpp` 2,374、`Hud.cpp` 2,165、`Water3D.cpp` 1,961；另有 `src/extras/` 6,641 行。
+与上游 `re3-miami a16fcd8` 的 494 个共有文件另有 +19,324 / −25,926 行改动，
+合起来自研量级约 **4–5 万行**。
 
 ---
 
