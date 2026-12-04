@@ -1,5 +1,5 @@
 生成rw-master, 产生lib文件夹
-生成remake-vs-2019 产生build    build/obj中debug全是中间件，无用
+生成remake-vs-2019 产生build    build/obj中debug全无用
 
 lib #参考vs 项目属性第一行导出目录设置的位置，把rw-master打包的lib文件夹放在此处
 rw.h和src文件夹复制到reVC的src文件夹内
